@@ -3,6 +3,9 @@
 起飞悬停 → 避障 → 穿门 → 视觉识别 → 降落
 
 ---
+## 日志
+<img width="529" height="380" alt="93191d230767cda66c8fb139f7d34f5d" src="https://github.com/user-attachments/assets/bc7a5a79-d920-4731-953f-349a4399c210" />
+
 
 ## 前置条件
 
