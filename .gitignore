@@ -1,0 +1,29 @@
+# 编译产物（绝对不要提交）
+build/
+devel/
+install/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 训练中间产物（数据集和 runs 太大，不放仓库）
+dataset/
+runs/
+*.jpg
+!src/**/test/*.jpg
+
+# 备份
+*.bak
+*~

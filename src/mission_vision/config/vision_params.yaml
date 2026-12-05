@@ -1,0 +1,25 @@
+# ================= 视觉节点参数 =================
+# 模型权重（把 best.pt 放在包内 models/ 下，或写绝对路径）
+weights: "models/best.pt"
+
+# 检测阈值
+conf: 0.25
+iou: 0.45
+imgsz: 512
+
+# 相机话题：留空则自动搜索 sensor_msgs/Image 类型的话题
+# 用 `rostopic list | grep -i image` 看到实际名字后填进来更可靠
+camera_topic: ""
+
+# 相机内参（0 表示自动：优先用 camera_info，其次用 hfov）
+fx: 0.0
+fy: 0.0
+hfov_deg: 90.0        # 只有拿不到 camera_info 时才用这个估算
+
+# 像素 → 机身坐标的符号（第一次必须实测校准！）
+# images +u（向右）对应机身哪个方向，由相机安装决定
+sign_x: -1.0
+sign_y: -1.0
+
+# 发布调试图像（在 rqt_image_view 里看检测框）
+publish_debug_image: true

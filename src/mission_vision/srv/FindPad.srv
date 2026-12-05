@@ -1,0 +1,11 @@
+# 请求：想要找哪个 pad（doubao / qianwen / pangu）
+string label
+
+---
+# 响应
+bool found
+float64 x          # 目标世界坐标 x（米）
+float64 y          # 目标世界坐标 y（米）
+float64 confidence # 检测置信度
+string detected    # 实际检测到的类别名（调试用）
+string message     # 说明信息

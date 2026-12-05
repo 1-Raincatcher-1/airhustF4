@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>mission_perception</name>
+  <version>0.1.0</version>
+  <description>PCL-based perception for the AirHust 2026 stage-5 mission.</description>
+
+  <maintainer email="airhost@example.com">airhost</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_sensor_msgs</depend>
+  <depend>mission_msgs</depend>
+
+  <export>
+    <build_type>catkin</build_type>
+  </export>
+</package>

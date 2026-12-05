@@ -1,0 +1,9 @@
+<launch>
+  <node pkg="mission_perception" type="mission_perception_node"
+        name="mission_perception" output="screen">
+    <param name="cloud_topic" value="/cloud_registered"/>
+    <param name="voxel_leaf" value="0.08"/>
+    <param name="cluster_tolerance" value="0.15"/>
+    <param name="gate_x" value="2.0"/>
+  </node>
+</launch>

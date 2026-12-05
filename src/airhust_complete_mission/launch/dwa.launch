@@ -1,0 +1,30 @@
+<launch>
+  <!-- 主控节点：起飞 -> 避障 -> 穿门 -> 视觉区 -->
+  <node pkg="airhust_complete_mission" type="dwa_node" name="dwa_node" output="screen"/>
+
+  <!-- 点云转接：激光雷达(CustomMsg) -> PointCloud2(world)，给 PCL 感知节点用 -->
+  <node pkg="airhust_complete_mission" type="cloud_relay.py" name="cloud_relay" output="screen">
+    <param name="in_topic"  value="/livox/lidar"/>
+    <param name="out_topic" value="/cloud_registered"/>
+  </node>
+
+  <!-- 同学的感知节点：固定门（世界 x=2.0，odom 11.5） -->
+  <node pkg="mission_perception" type="mission_perception_node" name="perception_fixed" output="screen">
+    <param name="cloud_topic" value="/cloud_registered"/>
+    <param name="gate_x" value="2.0"/>
+    <param name="gate_slab" value="0.25"/>
+    <param name="gate_min_width" value="0.6"/>
+    <param name="gate_max_width" value="1.4"/>
+    <remap from="/perception/gate" to="/perception/gate_fixed"/>
+  </node>
+
+  <!-- 同学的感知节点：随机门（世界 x ∈ [-1,0]，用大 slab 覆盖） -->
+  <node pkg="mission_perception" type="mission_perception_node" name="perception_random" output="screen">
+    <param name="cloud_topic" value="/cloud_registered"/>
+    <param name="gate_x" value="-0.5"/>
+    <param name="gate_slab" value="0.70"/>
+    <param name="gate_min_width" value="0.6"/>
+    <param name="gate_max_width" value="1.4"/>
+    <remap from="/perception/gate" to="/perception/gate_random"/>
+  </node>
+</launch>

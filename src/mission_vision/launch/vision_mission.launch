@@ -1,0 +1,33 @@
+<launch>
+  <!-- 视觉段：从队友的交接点接管，飞到二维码 → 解码 → 找 pad → 降落 -->
+  <node pkg="mission_vision" type="vision_mission.py" name="vision_mission" output="screen">
+    <!-- 和队友约定的交接点（odom 坐标） -->
+    <param name="handoff_x" value="13.6"/>
+    <param name="handoff_y" value="0.0"/>
+    <param name="handoff_z" value="1.2"/>
+
+    <!-- 二维码位置（odom = world + (9.5, 4)） -->
+    <param name="qr_x" value="13.0"/>
+    <param name="qr_y" value="0.0"/>
+    <param name="qr_z" value="1.3"/>
+
+    <!-- 三个 pad：x 相同，y 三选一 -->
+    <param name="pad_x" value="15.0"/>
+    <rosparam param="pad_ys">[2.0, 0.0, -2.0]</rosparam>
+
+    <!-- 检测参数 -->
+    <param name="conf" value="0.25"/>
+    <param name="imgsz" value="512"/>
+    <param name="sign_x" value="-1.0"/>
+    <param name="sign_y" value="-1.0"/>
+
+    <!-- 降落参数 -->
+    <param name="correct_above" value="0.60"/>
+    <param name="correct_max" value="0.30"/>
+    <param name="descend_step" value="0.15"/>
+    <param name="land_z" value="0.12"/>
+
+    <!-- 调试时跳过"等队友退出"，立刻开始 -->
+    <param name="start_now" value="false"/>
+  </node>
+</launch>

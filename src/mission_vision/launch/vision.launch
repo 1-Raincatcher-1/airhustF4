@@ -1,0 +1,19 @@
+<launch>
+  <!-- 视觉节点：提供 /vision/decode_qr 和 /vision/find_pad -->
+  <arg name="weights" default="$(find mission_vision)/models/best.pt"/>
+  <arg name="conf" default="0.25"/>
+  <arg name="camera_topic" default=""/>
+
+  <node pkg="mission_vision" type="vision_node.py" name="vision_node" output="screen">
+    <param name="weights" value="$(arg weights)"/>
+    <param name="conf" value="$(arg conf)"/>
+    <param name="iou" value="0.45"/>
+    <param name="imgsz" value="512"/>
+    <param name="camera_topic" value="$(arg camera_topic)"/>
+    <param name="hfov_deg" value="90.0"/>
+    <!-- 像素→机身的符号，第一次必须实测校准（见 README） -->
+    <param name="sign_x" value="-1.0"/>
+    <param name="sign_y" value="-1.0"/>
+    <param name="publish_debug_image" value="true"/>
+  </node>
+</launch>
