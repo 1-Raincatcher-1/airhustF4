@@ -77,21 +77,6 @@ rostopic hz /livox/lidar
 `sensor_msgs/PointCloud2`（world 系）发布。**不要同时启动课程的
 `cloud_register_mapper`**，否则两个发布者会让点云跳变。
 
-```zsh
-rostopic info /cloud_registered     # 期望只有 1 个 publisher: /cloud_relay
-```
-
-**3. 编译依赖**
-`add_dependencies(dwa_node mission_msgs_generate_messages_cpp)` 与
-`mission_vision_generate_messages_cpp` 必须保留：catkin 并行编译时若顺序错了会报
-`Gate.h` / `FindPad.h` 找不到。
-
-**4. 视觉段经验**
-解码前先稳 2 秒（机身晃动时图像是模糊的）；0.6 m 以下冻结水平位置
-（pad 占满画面，检测框中心不等于 pad 中心，越修越偏）。
-
----
-
 ## 常见问题
 
 | 现象 | 处理 |
